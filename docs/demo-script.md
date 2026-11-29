@@ -58,6 +58,9 @@ Record with Cmd+Shift+5 (selected window), narrate over it afterwards, and recor
 
 ## If something goes wrong on camera
 
+- **The Wi-Fi-off shot (2:35) is untested.** Rehearse it before recording; if the note won't read
+  offline, cut the shot and trim its narration rather than claim it.
+
 - **"Your device took too long"**: the Mac is short on memory. Quit an app, press the button again.
 - **A reading is off**: fix it in the editor and save. Keep the shot if it looks natural; it shows
   the person staying in control.

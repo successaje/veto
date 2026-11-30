@@ -1,0 +1,128 @@
+1
+00:00:00,000 --> 00:00:06,446
+Four friends are picking dinner. One is
+pregnant and hasn't told anyone.
+
+2
+00:00:06,496 --> 00:00:11,950
+One is sober. One is broke until Friday.
+One can't do stairs.
+
+3
+00:00:12,000 --> 00:00:16,350
+Nobody should have to explain any of that
+to the group.
+
+4
+00:00:16,400 --> 00:00:21,950
+Veto picks a place that works for
+everyone, and nobody has to say why.
+
+5
+00:00:22,000 --> 00:00:25,455
+Priya describes the plan.
+
+6
+00:00:25,505 --> 00:00:36,950
+Chrome's built-in Gemini Nano fills in the
+room details, right here on the laptop.
+
+7
+00:00:37,000 --> 00:00:47,753
+Her private note is read by the model on
+her device. It is never uploaded.
+
+8
+00:00:47,803 --> 00:00:56,950
+She sees exactly what her device
+understood, and can change it.
+
+9
+00:00:57,000 --> 00:01:00,208
+Everyone joins from the link.
+
+10
+00:01:00,258 --> 00:01:06,950
+Each of them already has a private note on
+their own device.
+
+11
+00:01:07,000 --> 00:01:09,196
+The host starts the vote.
+
+12
+00:01:09,246 --> 00:01:15,124
+Options come from the cloud, using only
+the room's public details.
+
+13
+00:01:15,174 --> 00:01:21,950
+Today that's a demo list; live Google Maps
+search is built and switched off.
+
+14
+00:01:22,000 --> 00:01:31,335
+Now each device checks every option
+against its owner's note.
+
+15
+00:01:31,385 --> 00:01:39,950
+Priya sees why places don't work. Nobody
+else ever will.
+
+16
+00:01:40,000 --> 00:01:45,531
+What's sent is anonymous counts.
+
+17
+00:01:45,581 --> 00:01:54,950
+Not the note, not the reasons, not who
+ruled what out.
+
+18
+00:01:55,000 --> 00:02:00,244
+Green Bowl works for all four.
+
+19
+00:02:00,294 --> 00:02:09,950
+Seven places were ruled out, and nobody
+had to say why.
+
+20
+00:02:10,000 --> 00:02:15,915
+Here's everything the server has: counters
+and a timestamp per vote.
+
+21
+00:02:15,965 --> 00:02:24,950
+Security rules keep the counts hidden until everyone
+has voted, so nobody can work out who vetoed what.
+
+22
+00:02:25,000 --> 00:02:30,096
+And every device keeps a log of exactly
+what left it.
+
+23
+00:02:30,146 --> 00:02:34,950
+Priya's note never appears, because it
+never left.
+
+24
+00:02:35,000 --> 00:02:44,950
+The private part doesn't need the internet
+at all.
+
+25
+00:02:45,000 --> 00:02:47,485
+We measured it on real hardware:
+
+26
+00:02:47,535 --> 00:02:52,950
+the private reading never missed a hard
+limit across three eval runs.
+
+27
+00:02:53,000 --> 00:02:59,950
+The cloud knows the world. Your device
+knows you.

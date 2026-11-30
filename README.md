@@ -13,6 +13,8 @@ everyone, and nobody had to explain anything.
 **Live:** [veto-hybrid-ai.web.app](https://veto-hybrid-ai.web.app) · Private checks need desktop Chrome
 with on-device AI; any browser can vote by hand.
 
+**Demo video:** _coming before submission_ · **Submission write-up:** [docs/submission.md](docs/submission.md)
+
 Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) with
 [Firebase AI Logic](https://firebase.google.com/docs/ai-logic/hybrid) hybrid inference.
 
@@ -227,10 +229,11 @@ servers. With Homebrew's Java (keg-only), put it on the PATH first:
 - [x] On-device eval page
 - [x] On-device run on real hardware (Chrome, M3 8 GB): structured output and eval numbers
 - [x] Maps grounding wired up: a source link for every place, labelled demo fallback
+- [x] Hosted demo at [veto-hybrid-ai.web.app](https://veto-hybrid-ai.web.app)
+- [ ] Demo video
 - [ ] Maps grounding switched on (needs billing; no grounding quota on an unbilled project)
-- [ ] Android client
-- [ ] iOS client (joins rooms)
-- [ ] Eval numbers, hosted demo, video
+- [ ] Android and iOS clients (not in this submission; the vocabulary, matcher cases and eval set are
+      ready for them)
 
 ## License
 

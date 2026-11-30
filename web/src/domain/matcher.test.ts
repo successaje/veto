@@ -15,6 +15,12 @@ describe('matcher (gold profiles → hard vetoes)', () => {
     });
   }
 
+  it('explains vetoes in plain words', () => {
+    const priya = cases.find((c) => c.id === 'priya')!.gold;
+    expect(hardCheck(priya, candidates[0]).reasons).toEqual(['centres on raw fish']);
+    expect(hardCheck(priya, candidates[9]).reasons).toContain("it's mostly a bar");
+  });
+
   it('keeps reasons and confirmations private and specific', () => {
     const lena = cases.find((c) => c.id === 'lena-calls-ahead')!.gold;
     const trattoria = hardCheck(lena, candidates[3]);

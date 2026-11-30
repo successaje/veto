@@ -21,17 +21,53 @@ Web (Chrome): Gemini Nano in Chrome through Firebase AI Logic hybrid inference.
 Groups can decide where to go without anyone disclosing health, money, sobriety or access needs.
 The private part runs on each person's own device, so the promise holds by design, not by policy.
 
-## Inspiration
+## The dinner nobody wants to explain
 
-Group plans fall apart on things people would rather not say out loud. Someone is pregnant and
-hasn't told anyone. Someone is sober. Someone is broke until payday. Someone can't manage stairs.
-They either explain themselves to the group chat, or they quietly go along with a place that
-doesn't work for them. We wanted a group decision where every constraint counts and none has to be
-said.
+Priya is fourteen weeks pregnant and hasn't told anyone yet. Dev is eight months sober. Sam is broke
+until Friday. Lena's knee can't manage stairs.
 
-That is a problem only hybrid AI solves well. Finding places needs the cloud's knowledge of the
-world. Understanding "eight months sober, restaurants are fine, just not where drinking is the main
-thing" needs a language model, and that sentence must never leave the phone.
+Their group chat is picking dinner. Someone suggests the sushi place with the rooftop bar, and
+everyone replies "sounds good". Now four people have the same choice: say something private to the
+whole group, or go along and spend the evening working around it. Most people go along. Some stop
+coming.
+
+Veto is for that moment. Each person writes what matters in a private note, in their own words.
+Gemini Nano reads it on their own device. The group never sees the note, the reasons, or who ruled
+anything out. It only gets the answer: **a place that works for everyone, and nobody had to explain
+why.**
+
+## Veto in one minute
+
+- **The problem:** group plans make people choose between their privacy and being included.
+  Pregnancy, recovery, disability, money, faith and allergies are common, and rarely things anyone
+  wants to announce in a group chat.
+- **The idea:** split the decision so each part runs where it belongs. The cloud knows the world, so
+  it works from the public plan. Your device knows you, so it reads your note and decides privately.
+  The group only learns anonymous counts.
+- **Why it has to be hybrid:** a cloud-only version would have to upload everyone's notes. A
+  device-only version can't find places. Veto uses Firebase AI Logic's three inference modes on
+  purpose, one for each kind of data.
+- **Built and live:** a complete web app for Chrome at https://veto-hybrid-ai.web.app. Five AI calls,
+  a gate that refuses any private answer that didn't come from the device, Firestore rules that make
+  votes anonymous and impossible to peek at, and a log of everything that left each device.
+- **Measured, not assumed:** on a MacBook Air (M3, 8 GB) in Chrome, the private reading never missed
+  a hard limit across three eval runs (recall 1.000, precision 0.93–1.00).
+
+## How Veto meets the judging criteria
+
+- **Technological implementation:** every AI call has a deliberately chosen inference mode
+  (`PREFER_ON_DEVICE`, `ONLY_ON_DEVICE`, `ONLY_IN_CLOUD`). The private calls are gated and verified
+  by `inferenceSource`, because the SDK otherwise falls back to the cloud silently. Code checks each
+  reading against the note's own words. Security rules are tested against the emulator in CI.
+- **Design:** a complete flow, from plan to room to private note to vote to result, with loading,
+  error, offline and empty states. People see exactly what their device understood and can correct
+  it. Demo data is labelled as demo data.
+- **Potential impact:** any group with someone who has a reason they'd rather not say. That is most
+  groups. The same pattern fits trips, team lunches, family events and dating, anywhere a shared
+  choice meets a private constraint.
+- **Quality of the idea:** privacy is the product, not a setting. The architecture is the promise:
+  the note can't leak because it never leaves the device, and the group can't work out who vetoed
+  what because the counts stay hidden until everyone has voted.
 
 ## What it does
 

@@ -86,7 +86,7 @@ See [docs/threat-model.md](docs/threat-model.md) for what this does and does not
 
 | Platform         | Model                   | Cases | Exact veto sets | Hard-constraint recall | Precision | p50 latency |
 | ---------------- | ----------------------- | ----- | --------------- | ---------------------- | --------- | ----------- |
-| Chrome (desktop) | Gemini Nano             | 9     | 7–8 of 9        | 0.942                  | 0.94–1.00 | 4.0–4.9 s   |
+| Chrome (desktop) | Gemini Nano             | 9     | 7–8 of 9        | 1.000                  | 0.93–1.00 | 6.0–6.5 s   |
 | Android          | Gemini Nano (STABLE)    | 9     | _todo_          | _todo_                 | _todo_    | _todo_      |
 | iOS              | Apple Foundation Models | 9     | _todo_          | _todo_                 | _todo_    | _todo_      |
 
@@ -99,18 +99,21 @@ runs differ. What we learned getting there:
   but precision 0.693 and only 2 of 9 exact sets: it added step-free, quiet and no-bars rules to
   notes that never mentioned them, and once turned "I love spicy food" into "avoid spicy". In a
   group, those extra vetoes add up until nothing is left.
-- **Four worked examples, mostly empty, fixed most of it.** Code then drops any limit or place
-  name the note doesn't contain, so a number copied from an example or an invented place can't
-  veto anything.
-- **One known miss:** "Eight months sober. I'm fine with restaurants that serve drinks…" comes back
-  empty, so the sober rule is lost (recall 0.942). The note screen's read-back says nothing will
-  be ruled out, so the person can tick it themselves. An extra example fixed this case but made
-  the others worse.
+- **Four worked examples, mostly empty, fixed most of it** (precision 0.94–1.00), but the model
+  still copied from them: a sober note came back as "avoid peanuts", and sobriety itself was never
+  picked up (recall 0.942).
+- **So code checks the reading against the note's own words** ([`note-check.ts`](web/src/ai/note-check.ts)).
+  A rule stays only if the note gives a reason for it (a food, place or need it mentions), and a few
+  unambiguous phrases (sober, wheelchair or no stairs, pregnant, coeliac) always set their rules.
+  That took recall to 1.000 in every run. The model reads; code checks; the person confirms.
+- **Still wrong sometimes:** "If access is unclear I'm happy to call ahead" is read as "skip places
+  with unclear access".
 - The prompt was tuned on these same nine notes. The set needs to grow, with notes held back from
   tuning, before these numbers mean much.
 - First run on this machine: the model is about 4 GB, took about 25 minutes to download, and needs
-  22 GB free to start. One note hung under memory pressure, so every on-device call now has a
-  30-second deadline.
+  22 GB free to start. Under memory pressure some answers never arrive, so every on-device call has
+  a 30-second deadline. It fired twice in 27 notes, both times on the same halal note; those
+  notes count as not answered in the table.
 
 ## Architecture
 

@@ -8,8 +8,9 @@ import type { Choice } from '../domain/tally';
 import fixture from '../../../eval/candidates.sample.json';
 import { assertDeviceReady, assertRanOnDevice, deviceState, withDeadline } from './gate';
 import { attachSources, mapsSources } from './maps';
+import { checkAgainstNote } from './note-check';
 import { cloudOnly, onDeviceOnly, preferDevice } from './models';
-import { groundProfile, parseJson, sanitizeCandidates, sanitizeProfile, sanitizeScores } from './normalize';
+import { parseJson, sanitizeCandidates, sanitizeProfile, sanitizeScores } from './normalize';
 import {
   CANDIDATE_SEARCH_SYSTEM,
   EXPLAIN_SYSTEM,
@@ -154,7 +155,7 @@ export async function understandNote(note: string): Promise<PrivateProfile> {
     feature: 'Understand my note',
     detail: 'Ran on this device. Your note was not sent anywhere.',
   });
-  return groundProfile(sanitizeProfile(parseJson(r.response.text())), note);
+  return checkAgainstNote(sanitizeProfile(parseJson(r.response.text())), note);
 }
 
 // 4. Private fit check (code for hard rules + ONLY_ON_DEVICE for soft fit) --------------------

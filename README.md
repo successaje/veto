@@ -1,29 +1,84 @@
+<div align="center">
+
 # Veto
 
-**Pick a place that works for everyone, without anyone having to explain why.**
+### Pick a place that works for everyone. Nobody has to explain why.
 
-Group plans fail on the things people won't say out loud: a pregnancy nobody knows about yet, a tight
-budget, eight months sober, a wheelchair. In Veto, each person writes what matters in a private note that
-never leaves their phone or laptop. The cloud finds options from the room's public details. Each device
-then decides privately, and the group only receives anonymous counts. The answer is a place that works for
-everyone, and nobody had to explain anything.
+[**Try it live**](https://veto-hybrid-ai.web.app) &nbsp;·&nbsp; [**Watch the 2-minute demo**](https://youtu.be/HU_t1qLiORg) &nbsp;·&nbsp; [Devpost](https://devpost.com/software/veto-ihx1fr) &nbsp;·&nbsp; [How it works](#how-it-works)
+
+[![CI](https://github.com/successaje/veto/actions/workflows/ci.yml/badge.svg)](https://github.com/successaje/veto/actions/workflows/ci.yml)
+![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)
+![Firebase AI Logic: hybrid](https://img.shields.io/badge/Firebase%20AI%20Logic-hybrid-orange)
+![Gemini Nano: on-device](https://img.shields.io/badge/Gemini%20Nano-on--device-2ea44f)
+
+<img src="docs/images/hero.jpg" width="860" alt="Veto's landing page. On one side, what each phone knows: Priya is pregnant, Dev is sober, Sam is broke until Friday, Lena can't do stairs. On the other, what the group sees: five places struck out, and Green Bowl, which works for everyone.">
+
+</div>
+
+## The dinner nobody wants to explain
+
+Priya is fourteen weeks pregnant and hasn't told anyone yet. Dev is eight months sober. Sam is broke
+until Friday. Lena's knee can't manage stairs.
+
+Their group chat is picking dinner. Someone suggests the sushi place with the rooftop bar, and
+everyone replies "sounds good". Now four people have the same choice: say something private to the
+whole group, or go along and spend the evening working around it. Most people go along. Some stop
+coming.
+
+**Veto is for that moment.** Each person writes what matters in a private note, in their own words.
+Gemini Nano reads it on their own device. The group never sees the note, the reasons, or who ruled
+anything out. It only gets the answer: a place that works for everyone, and nobody had to explain
+why.
 
 > The cloud knows the world. Your device knows you.
 
-**Live:** [veto-hybrid-ai.web.app](https://veto-hybrid-ai.web.app) · Private checks need desktop Chrome
-with on-device AI; any browser can vote by hand.
-
-**Demo video:** [youtu.be/HU_t1qLiORg](https://youtu.be/HU_t1qLiORg) · **Devpost:** [devpost.com/software/veto-ihx1fr](https://devpost.com/software/veto-ihx1fr) · **Submission write-up:** [docs/submission.md](docs/submission.md)
-
 Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) with
-[Firebase AI Logic](https://firebase.google.com/docs/ai-logic/hybrid) hybrid inference.
+[Firebase AI Logic](https://firebase.google.com/docs/ai-logic/hybrid) hybrid inference. Private checks
+need desktop Chrome with on-device AI; any browser can vote by hand. The submission write-up is in
+[docs/submission.md](docs/submission.md).
+
+## Who sees what
+
+```mermaid
+flowchart LR
+    plan["Host's plan<br/><i>dinner Friday, Riverside, relaxed</i>"] --> cloud
+    subgraph cloud["Cloud: knows the world"]
+        gemini["Gemini proposes options<br/>from the public plan only"]
+    end
+    cloud --> options["Up to 10 options,<br/>public to the room"]
+    subgraph device["Each person's device: knows them"]
+        note["Private note<br/><i>pregnant, no stairs</i>"] --> nano["Gemini Nano<br/>reads it on the device"]
+        nano --> code["Plain code checks<br/>every option"]
+    end
+    options --> code
+    code -- "anonymous +1s only" --> tally
+    subgraph group["The group"]
+        tally["Counts, hidden until<br/>everyone has voted"] --> answer["The place that<br/>works for everyone"]
+    end
+```
+
+The note, the reasons and who ruled out what never leave the device. The cloud only ever sees the
+public plan, and the database only ever holds counters.
+
+## See it
+
+|                                                                                                                                                                                                          |                                                                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| <img src="docs/images/note-readback.jpg" alt="The private note screen: Gemini Nano read the note on the device and shows what it will rule out, with an On this device tag and an editor to correct it"> | <img src="docs/images/private-decision.jpg" alt="Deciding privately: each option is checked on the device; ruled-out places are struck through with a reason only this person sees"> |
+| **Your note, read on your device.** You see exactly what it understood, and can change it.                                                                                                               | **Your device decides.** Reasons like "centres on raw fish" are shown only to you.                                                                                                   |
+| <img src="docs/images/result.jpg" alt="The result: Green Bowl works for everyone; 7 options didn't work for someone; nobody had to explain">                                                             | <img src="docs/images/tally.jpg" alt="The Firebase console: the tally document holds only anonymous counters">                                                                       |
+| **The group gets the answer**, and nothing else.                                                                                                                                                         | **Everything the database knows** is anonymous counters.                                                                                                                             |
+| <img src="docs/images/privacy-log.jpg" alt="What left this device: a log of every AI call and database write from this browser">                                                                         | <img src="docs/images/eval.jpg" alt="Eval results measured on a MacBook Air M3 8 GB in Chrome: recall 1.000, precision 0.93 to 1.00">                                                |
+| **Every device keeps a receipt** of what left it. The note never appears.                                                                                                                                | **Measured on real hardware**, not assumed.                                                                                                                                          |
 
 ## How it works
 
 1. **The host describes the plan** ("dinner Saturday near Riverside, relaxed") and shares a link.
 2. **Each member writes a private note once** (pregnant, sober, under $30, no stairs, not the Tap Room). Their
    device turns it into limits they can check and correct. The note never leaves the device.
-3. **The cloud finds up to ten real places** from the public plan only.
+3. **The cloud proposes up to ten places** from the public plan only. Today that's a labelled demo
+   list; Grounding with Google Maps is built and switched off until the project has billing
+   ([docs/maps-grounding.md](docs/maps-grounding.md)).
 4. **Each device decides privately.** Code rules out places that break a limit; the on-device model ranks
    the rest. The member sees their own result, then sends one vote made of anonymous +1s. No device AI?
    They vote by hand: every option starts at "Fine" and they change only what matters.

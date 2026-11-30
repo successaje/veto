@@ -5,7 +5,8 @@ each into its box.
 
 - **Live app:** https://veto-hybrid-ai.web.app
 - **Code:** https://github.com/successaje/veto (Apache 2.0)
-- **Video:** _add the YouTube link_
+- **Video:** https://youtu.be/HU_t1qLiORg
+- **Devpost:** https://devpost.com/software/veto-ihx1fr
 
 ## Tagline
 
